@@ -1,0 +1,27 @@
+.about-content {
+    max-width: 800px;
+    margin: 0 auto var(--spacing-3xl);
+}
+
+.about-card {
+    padding: var(--spacing-2xl);
+    border-radius: var(--radius-xl);
+}
+
+.about-card h2 {
+    font-size: 2rem;
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-primary);
+}
+
+.about-card h2:first-child {
+    margin-top: 0;
+}
+
+.about-card p {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
