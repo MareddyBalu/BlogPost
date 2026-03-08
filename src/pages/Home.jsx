@@ -1,11 +1,31 @@
 import FeaturedPost from '../components/FeaturedPost';
 import PostGrid from '../components/PostGrid';
-import { blogPosts } from '../data/posts';
+import { usePosts } from '../data/posts';
+import { TailSpin } from 'react-loader-spinner';
 import '../App.css';
 
 const Home = () => {
-    const featuredPost = blogPosts.find(post => post.featured);
-    const regularPosts = blogPosts.filter(post => !post.featured);
+    const { blogPosts, loading } = usePosts();
+
+    if (loading) {
+        return (
+            <main className="container" style={{ display: 'flex', justifyContent: 'center', padding: '100px 0' }}>
+                <TailSpin
+                    height="50"
+                    width="50"
+                    color="#4fa94d"
+                    ariaLabel="tail-spin-loading"
+                    radius="1"
+                    wrapperStyle={{}}
+                    wrapperClass=""
+                    visible={true}
+                />
+            </main>
+        );
+    }
+
+    const featuredPost = blogPosts.length > 0 ? blogPosts[0] : null;
+    const regularPosts = blogPosts.length > 1 ? blogPosts.slice(1) : [];
 
     return (
         <main className="container">
@@ -18,9 +38,9 @@ const Home = () => {
                 </p>
             </header>
 
-            <FeaturedPost post={featuredPost} />
+            {featuredPost && <FeaturedPost post={featuredPost} />}
 
-            <PostGrid posts={regularPosts} title="Latest Articles" />
+            {regularPosts.length > 0 && <PostGrid posts={regularPosts} title="Latest Articles" />}
         </main>
     );
 };

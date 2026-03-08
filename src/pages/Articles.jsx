@@ -1,21 +1,42 @@
 import { useState, useMemo } from 'react';
 import PostGrid from '../components/PostGrid';
-import { blogPosts } from '../data/posts';
+import { usePosts } from '../data/posts';
+import { TailSpin } from 'react-loader-spinner';
 import '../App.css';
 import './Articles.css';
 
 const Articles = () => {
+    const { blogPosts, loading } = usePosts();
     const [selectedCategory, setSelectedCategory] = useState('All');
 
     const categories = useMemo(() => {
+        if (!blogPosts) return ['All'];
         const uniqueCategories = new Set(blogPosts.map(post => post.category));
         return ['All', ...Array.from(uniqueCategories)];
-    }, []);
+    }, [blogPosts]);
 
     const filteredPosts = useMemo(() => {
+        if (!blogPosts) return [];
         if (selectedCategory === 'All') return blogPosts;
         return blogPosts.filter(post => post.category === selectedCategory);
-    }, [selectedCategory]);
+    }, [blogPosts, selectedCategory]);
+
+    if (loading) {
+        return (
+            <main className="container articles-page" style={{ display: 'flex', justifyContent: 'center', padding: '100px 0' }}>
+                <TailSpin
+                    height="50"
+                    width="50"
+                    color="#4fa94d"
+                    ariaLabel="tail-spin-loading"
+                    radius="1"
+                    wrapperStyle={{}}
+                    wrapperClass=""
+                    visible={true}
+                />
+            </main>
+        );
+    }
 
     return (
         <main className="container articles-page">

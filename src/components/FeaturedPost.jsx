@@ -1,15 +1,26 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './FeaturedPost.css';
 
 const FeaturedPost = ({ post }) => {
+    const navigate = useNavigate();
+
     if (!post) return null;
 
+    const handleClick = (e) => {
+        if (e.target.closest('a')) return;
+        navigate(`/article/${post.id}`);
+    };
+
     return (
-        <article className="featured-post animate-fade-in delay-100">
-            <div className="featured-image-wrapper">
+        <article
+            className="featured-post animate-fade-in delay-100"
+            onClick={handleClick}
+            style={{ cursor: 'pointer' }}
+        >
+            <Link to={`/article/${post.id}`} className="featured-image-wrapper" style={{ display: 'block' }}>
                 <img src={post.imageUrl} alt={post.title} className="featured-image" />
                 <div className="category-badge">{post.category}</div>
-            </div>
+            </Link>
 
             <div className="featured-content">
                 <div className="post-meta">

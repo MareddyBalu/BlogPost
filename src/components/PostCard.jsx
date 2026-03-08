@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './PostCard.css';
 
 const PostCard = ({ post }) => {
     const cardRef = useRef(null);
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+    const navigate = useNavigate();
 
     const handleMouseMove = (e) => {
         if (!cardRef.current) return;
@@ -15,23 +16,30 @@ const PostCard = ({ post }) => {
         });
     };
 
+    const handleClick = (e) => {
+        if (e.target.closest('a')) return;
+        navigate(`/article/${post.id}`);
+    };
+
     return (
         <article
             ref={cardRef}
             className="post-card animate-slide-up"
             onMouseMove={handleMouseMove}
+            onClick={handleClick}
             style={{
                 '--mouse-x': `${mousePosition.x}px`,
                 '--mouse-y': `${mousePosition.y}px`,
+                cursor: 'pointer'
             }}
         >
             <div className="post-card-glow"></div>
-            <div className="post-card-image-link">
+            <Link to={`/article/${post.id}`} className="post-card-image-link">
                 <div className="post-card-image-wrapper">
                     <img src={post.imageUrl} alt={post.title} className="post-card-image" />
                     <div className="category-badge-small">{post.category}</div>
                 </div>
-            </div>
+            </Link>
 
             <div className="post-card-content">
                 <div className="post-meta-small">
