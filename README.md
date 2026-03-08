@@ -1,1 +1,1 @@
-Live link:-https://blogpost-sandy-ten.vercel.app/
+Live link:-https://nxtgenblogs.vercel.app/
